@@ -132,6 +132,8 @@ write "$REPO/src/services/score.ts" 'x' test-author | expect deny "test-author w
 write "$REPO/src/services/score.ts" 'x' test-author | expect_reason 'R-411' "role reason cites R-411"
 write "$REPO/src/__tests__/rank.test.ts" 'it("r", () => {});' test-author | expect allow "test-author writing a test"
 write "$REPO/src/__fixtures__/rank.json" '{}' test-author | expect allow "test-author writing a fixture"
+write "$REPO/Packages/AppCore/Tests/AppCoreTests/RankTests.swift" 'import Testing' test-author | expect allow "test-author writing a SwiftPM test"
+write "$REPO/Packages/AppCore/Sources/AppCore/Rank.swift" 'x' test-author | expect deny "test-author writing SwiftPM sources"
 bash_call 'echo x > src/services/score.ts' test-author | expect deny "test-author Bash redirect into production"
 bash_call 'npx vitest run' test-author | expect allow "test-author running tests"
 write "$REPO/src/__tests__/rank.test.ts" 'x' implementer | expect deny "implementer writing a test"
