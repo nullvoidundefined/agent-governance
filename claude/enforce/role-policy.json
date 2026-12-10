@@ -4,7 +4,7 @@
     "any": ".",
     "lock": "^\\.claude/tdd-lock\\.json$",
     "specs": "^docs/(specs|superpowers/specs)/",
-    "tests": "(^|/)(__tests__|__fixtures__|__mocks__|tests|spec|e2e|testdata)/|\\.(test|spec)\\.[cm]?[jt]sx?$|(^|/)test_[^/]*\\.py$|_test\\.py$|(^|/)conftest\\.py$|_spec\\.rb$|_test\\.go$"
+    "tests": "(^|/)(__tests__|__fixtures__|__mocks__|tests|Tests|spec|e2e|testdata)/|\\.(test|spec)\\.[cm]?[jt]sx?$|(^|/)test_[^/]*\\.py$|_test\\.py$|(^|/)conftest\\.py$|_spec\\.rb$|_test\\.go$"
   },
   "roles": {
     "implementer": {
