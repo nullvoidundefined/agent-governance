@@ -378,7 +378,10 @@
     "typescript-lsp@claude-plugins-official": true,
     "posthog@claude-plugins-official": false,
     "stripe@claude-plugins-official": false,
-    "i-have-adhd@i-have-adhd": true
+    "i-have-adhd@i-have-adhd": true,
+    "review-crew@spinquest": true,
+    "spinquest-style@spinquest": true,
+    "dependabot-review@spinquest": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
