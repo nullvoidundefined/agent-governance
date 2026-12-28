@@ -209,6 +209,10 @@
     }
   },
   "model": "opus",
+  "autoCompactWindow": 200000,
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/status-line.sh"

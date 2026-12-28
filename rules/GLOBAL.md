@@ -120,6 +120,13 @@ Security work runs outside the PR loop (owner decision, 2026-10-05, after per-PR
 <!-- /only -->
 - Prefer a subagent for wide searches across many files. Dispatch long-running subagents in the background.
 - Avoid giant tool outputs; narrow searches before running them.
+<!-- only: claude -->
+- Subagents default to Sonnet on this machine. Always pass `model: opus` when dispatching a correctness or data-migration reviewer, or any security reviewer unless the owner names a stronger model.
+- Send Notion, Slack, log, and trace lookups that need more than one or two calls to a Sonnet or Haiku subagent. It returns the answer, exact quotes that matter, and links, not raw output.
+- Combine small related shell commands into one call. For long test or build output, save the full log to a file, show only failures and the summary, and preserve the command's exit code.
+- Keep one slice per session. When a plan is approved, save it to a file and suggest a fresh Sonnet session to implement it. Stay on Opus for hard design, hard debugging, and high-risk work.
+- When a slice ends or the owner is stepping away, write a short handoff file (goal, decisions, state, next step, open problems), give its path, and suggest `/clear`.
+<!-- /only -->
 
 ## Writing
 
