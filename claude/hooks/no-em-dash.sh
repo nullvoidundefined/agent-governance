@@ -83,7 +83,16 @@ if grep -q $'\xe2\x80\x94' <<< "$CONTENT"; then
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
       permissionDecision: "deny",
-      permissionDecisionReason: ("no-em-dash hook BLOCKED this " + $tool + " call: the content contains the em dash character (U+2014). The Writing section of ~/.claude/CLAUDE.md forbids the em dash in any output: responses, code, comments, commit messages, markdown, prompts to subagents, test fixtures, audit reports. The em dash is the single most recognizable AI writing tell and the user considers any em dash a violation of trust. Substitute one of: period (new sentence), comma (joined clauses), semicolon (related independent clauses), colon (intro plus list), parentheses (asides), or line break. En dashes (U+2013) and hyphens (U+002D) are fine and welcome. Before retrying the tool call, scan your content once for U+2014 and apply the substitution.")
+      permissionDecisionReason: ("no-em-dash hook BLOCKED this " + $tool
+        + " call: the content contains the em dash character (U+2014). The Writing section "
+        + "of ~/.claude/CLAUDE.md forbids the em dash in any output: responses, code, "
+        + "comments, commit messages, markdown, prompts to subagents, test fixtures, audit "
+        + "reports. The em dash is the single most recognizable AI writing tell and the "
+        + "user considers any em dash a violation of trust. Substitute one of: period (new "
+        + "sentence), comma (joined clauses), semicolon (related independent clauses), "
+        + "colon (intro plus list), parentheses (asides), or line break. En dashes (U+2013)"
+        + " and hyphens (U+002D) are fine and welcome. Before retrying the tool call, scan "
+        + "your content once for U+2014 and apply the substitution.")
     }
   }'
 fi
